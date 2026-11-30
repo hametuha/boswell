@@ -15,8 +15,8 @@
 		"*.php": "composer lint"
 	},
 	"devDependencies": {
-		"@wordpress/env": "^12.1.0",
+		"@wordpress/env": "^12.2.0",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.6.1"
+		"lint-staged": "^17.6.2"
 	}
 }
