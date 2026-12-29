@@ -98,6 +98,27 @@ class Test_Boswell_Cron extends WP_UnitTestCase {
 		$this->assertFalse( wp_next_scheduled( Boswell_Cron::HOOK_NAME, array( $id2 ) ) );
 	}
 
+	/**
+	 * Deactivation clears every schedule, network-wide or not.
+	 *
+	 * @dataProvider network_deactivating_provider
+	 * @param bool $network_deactivating Value WordPress passes to the hook.
+	 */
+	public function test_deactivation_clears_all_schedules( bool $network_deactivating ): void {
+		$id = $this->create_persona( array( 'cron_enabled' => true ) );
+		$this->assertIsInt( wp_next_scheduled( Boswell_Cron::HOOK_NAME, array( $id ) ) );
+
+		do_action( 'deactivate_' . plugin_basename( dirname( __DIR__ ) . '/boswell.php' ), $network_deactivating );
+		$this->assertFalse( wp_next_scheduled( Boswell_Cron::HOOK_NAME, array( $id ) ) );
+	}
+
+	public function network_deactivating_provider(): array {
+		return array(
+			'single site'  => array( false ),
+			'network wide' => array( true ),
+		);
+	}
+
 	public function test_uninstall_clears_all_schedules(): void {
 		$id = $this->create_persona( array( 'cron_enabled' => true ) );
 		Boswell_Cron::uninstall();

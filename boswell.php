@@ -77,7 +77,13 @@ register_activation_hook(
 /**
  * Unschedule cron on deactivation.
  */
-register_deactivation_hook( __FILE__, array( 'Boswell_Cron', 'unschedule' ) );
+register_deactivation_hook(
+	__FILE__,
+	function () {
+		// Not passed directly: WordPress gives a bool, which unschedule() would take as a persona ID.
+		Boswell_Cron::unschedule();
+	}
+);
 
 /**
  * Clean up options on uninstall.
